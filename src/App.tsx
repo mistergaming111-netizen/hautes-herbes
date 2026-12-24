@@ -5,6 +5,8 @@ import { EasterEggs } from './components/EasterEggs';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Meadow } from './components/Meadow';
 import { Navbar } from './components/Navbar';
+import { SeasonDecor } from './components/Extras';
+import { LiveToast } from './components/LiveToast';
 import { StatsModal } from './components/StatsModal';
 import { Tutorial } from './components/Tutorial';
 import { modeByRoute, type ModeMeta, type Route } from './data/modes';
@@ -19,6 +21,10 @@ import { MemoryMode } from './modes/MemoryMode';
 import { MixMode } from './modes/MixMode';
 import { Trial } from './modes/Trial';
 import { TypesMode } from './modes/TypesMode';
+import { GhostPage } from './modes/GhostPage';
+import { IslePage } from './modes/IslePage';
+import { NestPage } from './modes/NestPage';
+import { TeamPage } from './modes/TeamPage';
 import { Album } from './modes/Album';
 import { Archive } from './modes/Archive';
 import { ClassicMode } from './modes/ClassicMode';
@@ -41,7 +47,7 @@ import { SortMode } from './modes/SortMode';
 const GAMES: Partial<Record<Route, ComponentType<{ meta: ModeMeta }>>> = {
   classique: ClassicMode, description: EntryMode, zoom: ZoomMode, statistiques: StatsMode, cri: CryMode, silhouette: SilhouetteMode, pixel: PixelMode,
   objets: ItemMode, quiz: QuizMode, chromatique: ShinyMode, mensonge: LiarMode, pesee: SortMode, survie: RushMode, duel: DuelMode,
-  melange: MixMode, memory: MemoryMode, types: TypesMode, fusion: FusionMode, cueillette: BerryPicking,
+  melange: MixMode, memory: MemoryMode, types: TypesMode, fusion: FusionMode, cueillette: BerryPicking, course: GhostPage,
 };
 
 function Page({ rs, go, onTutorial }: { rs: RouteState; go: (r: Route, extra?: string) => void; onTutorial: () => void }) {
@@ -53,6 +59,12 @@ function Page({ rs, go, onTutorial }: { rs: RouteState; go: (r: Route, extra?: s
   switch (rs.route) {
     case 'defi':
       return <FriendChallenge meta={meta!} code={rs.param} />;
+    case 'equipe':
+      return <TeamPage go={go} />;
+    case 'ile':
+      return <IslePage param={rs.param} go={go} />;
+    case 'elevage':
+      return <NestPage go={go} />;
     case 'pokedex':
       return <Pokedex query={rs.query} />;
     case 'profil':
@@ -84,6 +96,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       <Meadow />
+      <SeasonDecor />
       <Navbar route={rs.route} go={go} onStats={() => setStats(true)} />
       {/* La clé force une page neuve à chaque adresse (archives, défis reçus…). */}
       <motion.main key={window.location.hash || '#/'} className="relative z-10 overflow-x-clip" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
@@ -103,6 +116,7 @@ export default function App() {
       <StatsModal open={stats} onClose={closeStats} />
       <Tutorial open={tutorial} onClose={closeTutorial} />
       <AchievementToast />
+      <LiveToast />
       <EasterEggs />
     </div>
   );

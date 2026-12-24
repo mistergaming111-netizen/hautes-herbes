@@ -24,7 +24,7 @@ interface Props {
   onStats: () => void;
 }
 
-const NAV_PAGES: Route[] = ['pokedex', 'carte', 'album', 'boutique'];
+const NAV_PAGES: Route[] = ['pokedex', 'carte', 'equipe', 'elevage', 'jardin', 'boutique'];
 const ICON_BTN = 'flex h-10 w-10 items-center justify-center rounded-xl text-ink-2 hover:bg-paper-tint hover:text-ink-1';
 
 export function Navbar({ route, go, onStats }: Props) {

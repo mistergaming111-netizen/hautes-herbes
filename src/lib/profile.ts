@@ -28,6 +28,11 @@ export const BORDERS: Cosmetic[] = [
   { id: 'border:petal', kind: 'border', name: L('Pluie de pétales', 'Petal shower'), price: 2000, css: 'hh-frame-petal' },
   { id: 'border:cosmic', kind: 'border', name: L('Ciel étoilé', 'Starry sky'), price: 2900, css: 'hh-frame-cosmic' },
   { id: 'border:gold', kind: 'border', name: L('Or du champion', 'Champion’s gold'), price: 6000, css: 'hh-frame-gold' },
+  // Cadres et titres d'événement : jamais en vente.
+  { id: 'border:winter', kind: 'border', name: L('Écharpe de laine', 'Woollen scarf'), price: -1, css: 'hh-frame-winter' },
+  { id: 'border:spring', kind: 'border', name: L('Couronne de fleurs', 'Flower crown'), price: -1, css: 'hh-frame-spring' },
+  { id: 'border:summer', kind: 'border', name: L('Bouée rayée', 'Striped float'), price: -1, css: 'hh-frame-summer' },
+  { id: 'border:fright', kind: 'border', name: L('Lanterne creuse', 'Hollow lantern'), price: -1, css: 'hh-frame-fright' },
 ];
 
 export const BALLS: Cosmetic[] = [
@@ -75,6 +80,10 @@ export const TITLES: Cosmetic[] = [
   { id: 'title:fisher', kind: 'title', name: L('Pêcheur patient', 'Patient angler'), price: 1600 },
   { id: 'title:ghost', kind: 'title', name: L('Ami des spectres', 'Friend of ghosts'), price: 2200 },
   { id: 'title:fossil', kind: 'title', name: L('Réveilleur de fossiles', 'Fossil waker'), price: 3200 },
+  { id: 'title:winter', kind: 'title', name: L('Bonhomme de neige', 'Snow builder'), price: -1 },
+  { id: 'title:spring', kind: 'title', name: L('Roi ou reine des pétales', 'Petal royalty'), price: -1 },
+  { id: 'title:summer', kind: 'title', name: L('En maillot toute l’année', 'Beachwear all year'), price: -1 },
+  { id: 'title:fright', kind: 'title', name: L('Même pas peur', 'Not even scared'), price: -1 },
   // Gagné à l'épreuve finale : jamais en vente.
   { id: 'title:champion', kind: 'title', name: L('Champion des neuf régions', 'Champion of the nine regions'), price: -1 },
 ];

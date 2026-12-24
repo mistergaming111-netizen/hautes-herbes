@@ -1,16 +1,16 @@
 import { Check, Sparkles, Sprout, Zap } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Avatar } from '../components/Avatar';
 import { Berry } from '../components/Berry';
 import { SeedBall } from '../components/Capture';
 import { TrailBit } from '../components/Companion';
-import { burstColors, drawBit } from '../components/Confetti';
+import { BurstPreview, GOLDEN, RewardHatch } from '../components/EggHatch';
 import { PageHead } from '../components/PageHead';
 import { unlock } from '../lib/achievements';
 import { sfx } from '../lib/audio';
 import { getLang, L, locale } from '../lib/i18n';
 import { giveBonusChest } from '../lib/bonus';
-import { openGolden } from '../lib/eggs';
+import { openGolden, type ChestReward } from '../lib/eggs';
 import { addSeeds, boostLeft, fmtLeft, seedById, SEEDS, startBoost, useFarm } from '../lib/farm';
 import { BALLS, BORDERS, BURSTS, TITLES, TRAILS, buy, equip, equipped, isOwned, saveProfile, spendBerries, useProfile, type Cosmetic } from '../lib/profile';
 import { setTheme, THEMES, useTheme, type ThemeId } from '../lib/theme';
@@ -64,37 +64,17 @@ function Item({ preview, name, desc, children }: { preview: ReactNode; name: str
   );
 }
 
-/** Aperçu immobile d'une envolée. */
-function BurstPreview({ kind }: { kind: string }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const g = ref.current?.getContext('2d');
-    if (!g) return;
-    g.clearRect(0, 0, 260, 128);
-    const colors = burstColors(kind);
-    for (let i = 0; i < 22; i++) {
-      const a = (i * 2.4) % 6.283;
-      const r = 14 + i * 4.6;
-      g.save();
-      g.translate(130 + Math.cos(a) * r * 1.15, 64 + Math.sin(a) * r * 0.55);
-      g.rotate(i);
-      drawBit(g, kind, 6 + (i % 4) * 2, colors[i % colors.length]);
-      g.restore();
-    }
-  }, [kind]);
-  return <canvas ref={ref} width={260} height={128} className="h-32 w-full rounded-[18px] bg-paper-tint object-contain" aria-hidden />;
-}
-
 /** Objets à utiliser : ils peuvent s'acheter autant de fois qu'on veut. */
 function Consumables() {
   useFarm(true);
   const { berries } = useProfile();
+  const [gold, setGold] = useState<{ r: ChestReward; k: number } | null>(null);
   const [note, setNote] = useState<{ id: string; text: string } | null>(null);
   const charm = boostLeft('charm');
   const double = boostLeft('double');
   const items: { id: string; name: string; desc: string; price: number; art: ReactNode; use: () => string }[] = [
     { id: 'egg', name: L('Œuf mystère', 'Mystery egg'), desc: L('Des baies, ou un objet surprise une fois sur quatre.', 'Berries, or a surprise item one time in four.'), price: 220, art: <EggArt a="#fff6dc" b="#6cc36a" />, use: () => (giveBonusChest(), L('Il t’attend à l’accueil.', 'It’s waiting on the home page.')) },
-    { id: 'gold', name: L('Œuf doré', 'Golden egg'), desc: L('Un objet de la boutique à coup sûr, jusqu’à 3 000 baies de valeur.', 'A guaranteed shop item, worth up to 3,000 berries.'), price: 1100, art: <EggArt a="#ffd34d" b="#fff3b8" />, use: () => { const r = openGolden(); return r.kind === 'cosmetic' ? `${r.label} : ${r.item.name}` : `+${r.amount}`; } },
+    { id: 'gold', name: L('Œuf doré', 'Golden egg'), desc: L('Un objet de la boutique à coup sûr, jusqu’à 3 000 baies de valeur.', 'A guaranteed shop item, worth up to 3,000 berries.'), price: 1100, art: <EggArt a="#ffd34d" b="#fff3b8" />, use: () => { const r = openGolden(); setGold({ r, k: Date.now() }); return ''; } },
     { id: 'charm', name: L('Charme brillant', 'Shiny charm'), desc: L('Deux fois plus de chromatiques pendant 24 heures.', 'Twice as many shinies for 24 hours.'), price: 650, art: <Sparkles className="h-20 w-20 fill-[#ffc83d] text-[#a86a00]" strokeWidth={1.2} />, use: () => (startBoost('charm', 24), L('C’est parti.', 'It’s on.')) },
     { id: 'double', name: L('Double récolte', 'Double harvest'), desc: L('Chaque partie rapporte deux fois plus de baies pendant une heure.', 'Every game earns twice the berries for an hour.'), price: 300, art: <Zap className="h-20 w-20 fill-[#ffc83d] text-[#a86a00]" strokeWidth={1.2} />, use: () => (startBoost('double', 1), L('C’est parti.', 'It’s on.')) },
     { id: 'seeds', name: L('Sachet de graines', 'Seed packet'), desc: L('Trois graines au hasard pour le jardin.', 'Three random seeds for the garden.'), price: 130, art: <Sprout className="h-20 w-20 text-leaf" strokeWidth={1.6} />, use: () => { const got = [0, 1, 2].map(() => SEEDS[Math.floor(Math.random() ** 1.4 * SEEDS.length)].id); got.forEach((s) => addSeeds(s)); return got.map((s) => seedById(s).name).join(', '); } },
@@ -122,6 +102,7 @@ function Consumables() {
           </Item>
         );
       })}
+      {gold && <RewardHatch key={gold.k} reward={gold.r} shell={GOLDEN} onClose={() => setGold(null)} />}
       <a href="#/jardin" className="hh-panel flex flex-col items-center justify-center gap-2 p-6 text-center hover:bg-paper-tint" onClick={() => sfx.click()}>
         <span className="hh-title text-2xl">{L('À court de baies ?', 'Out of berries?')}</span>
         <span className="text-ink-2">{L('Le jardin, les excursions et les quêtes en rapportent chaque jour.', 'The garden, trips and quests bring in more every day.')}</span>
@@ -256,7 +237,7 @@ export function Shop() {
       )}
       {tab === 'borders' && (
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          {[...BORDERS].sort((a, b) => a.price - b.price).map((b) => (
+          {BORDERS.filter((b) => b.price >= 0).sort((a, b) => a.price - b.price).map((b) => (
             <Item key={b.id} name={b.name} preview={<div className="flex h-32 items-center justify-center"><Avatar profile={{ ...profile, border: b.id }} size={104} /></div>}>
               <PriceButton id={b.id} price={b.price} equipped={profile.border === b.id} onEquip={() => saveProfile({ border: b.id })} />
             </Item>

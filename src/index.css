@@ -100,3 +100,15 @@
 .hh-frame-electric { background: repeating-linear-gradient(115deg, #ffd52e 0 7px, #1f2a37 7px 11px); }
 .hh-frame-ghost { background: linear-gradient(160deg, #c9a7f2, #5b2f9a 60%, #241043); }
 .hh-frame-shiny { background: conic-gradient(#ffd34d, #ff7aa8, #8f7bff, #45c8f0, #56d98a, #ffd34d); }
+
+/* ---------- Fêtes de saison ---------- */
+.hh-decor span { position: absolute; display: block; opacity: .55; }
+.hh-fall { top: -30px; animation: hh-fall linear infinite; }
+.hh-rise { bottom: -30px; animation: hh-rise linear infinite; }
+@keyframes hh-fall { to { transform: translate(60px, calc(100vh + 60px)) rotate(260deg); } }
+@keyframes hh-rise { to { transform: translate(-30px, calc(-100vh - 60px)); } }
+@media (prefers-reduced-motion: reduce) { .hh-decor { display: none; } }
+.hh-frame-winter { background: repeating-linear-gradient(60deg, #c8372d 0 8px, #fff 8px 12px, #2b7a4b 12px 20px, #fff 20px 24px); }
+.hh-frame-spring { background: conic-gradient(#f2719f, #ffe0ec, #f2719f, #8fd6a0, #f2719f, #ffe0ec, #f2719f); }
+.hh-frame-summer { background: conic-gradient(#ff6a4d 0 12.5%, #fff 0 25%, #ff6a4d 0 37.5%, #fff 0 50%, #ff6a4d 0 62.5%, #fff 0 75%, #ff6a4d 0 87.5%, #fff 0); }
+.hh-frame-fright { background: conic-gradient(#ff8a2b, #4a2a63, #ff8a2b, #4a2a63, #ff8a2b); }

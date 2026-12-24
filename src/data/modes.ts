@@ -1,5 +1,5 @@
 import {
-  AudioLines, Backpack, Blend, Combine, Copy, Shield, ShoppingBasket, Sprout, BarChart3, BookOpen, BookOpenText, CalendarDays, Ghost, GraduationCap, Grid3x3, LayoutGrid, Link2, Map as MapIcon,
+  AudioLines, Backpack, Egg, Flag, PawPrint, Blend, Combine, Copy, Shield, ShoppingBasket, Sprout, BarChart3, BookOpen, BookOpenText, CalendarDays, Ghost, GraduationCap, Grid3x3, LayoutGrid, Link2, Map as MapIcon,
   Scale, Search, Sparkles, Store, Swords, Timer, UserCircle, VenetianMask, ZoomIn, type LucideIcon,
 } from 'lucide-react';
 import { L } from '../lib/i18n';
@@ -8,7 +8,7 @@ import type { ModeKey } from '../lib/storage';
 export type Route =
   | 'home' | 'classique' | 'description' | 'zoom' | 'statistiques' | 'cri' | 'silhouette' | 'pixel' | 'objets'
   | 'quiz' | 'chromatique' | 'mensonge' | 'pesee' | 'survie' | 'duel' | 'defi' | 'melange' | 'memory' | 'types' | 'fusion' | 'cueillette'
-  | 'pokedex' | 'profil' | 'album' | 'archive' | 'boutique' | 'carte' | 'jardin' | 'epreuve';
+  | 'pokedex' | 'profil' | 'album' | 'archive' | 'boutique' | 'carte' | 'jardin' | 'epreuve' | 'equipe' | 'ile' | 'elevage' | 'course';
 
 export type ModeCategory = 'guess' | 'quiz' | 'arcade';
 
@@ -197,6 +197,12 @@ export const MODES: ModeMeta[] = [
     ],
   },
   {
+    key: null, route: 'course', category: 'arcade', icon: Flag,
+    name: L('Course au fantôme', 'Ghost race'),
+    tagline: L('Douze questions éclair contre ton propre record.', 'Twelve quick questions against your own record.'),
+    rules: [],
+  },
+  {
     key: null, route: 'defi', category: 'arcade', icon: Link2,
     name: L('Défi entre amis', 'Friend challenge'),
     tagline: L('Choisis un Pokémon, envoie le lien, regarde-les chercher.', 'Pick a Pokémon, send the link, watch them search.'),
@@ -215,7 +221,9 @@ export const DAILY_MODES = MODES.filter((m): m is ModeMeta & { key: ModeKey } =>
 
 export const EXTRA_PAGES: { route: Route; name: string; description: string; icon: LucideIcon }[] = [
   { route: 'pokedex', name: 'Pokédex', description: L('Les 1 025 fiches, avec cris et chromatiques.', 'All 1,025 entries, with cries and shinies.'), icon: BookOpenText },
-  { route: 'carte', name: L('Carte', 'Map'), description: L('Les neuf régions et ta progression.', 'The nine regions and your progress.'), icon: MapIcon },
+  { route: 'carte', name: L('Carte', 'Map'), description: L('Neuf îles à explorer, des dresseurs à battre et une Ligue au bout.', 'Nine isles to explore, trainers to beat and a League at the end.'), icon: MapIcon },
+  { route: 'equipe', name: L('Équipe', 'Team'), description: L('Tes Pokémon capturés, leurs niveaux et leurs évolutions.', 'Your caught Pokémon, their levels and evolutions.'), icon: PawPrint },
+  { route: 'elevage', name: L('Élevage', 'Breeding'), description: L('Des œufs qui éclosent en jouant, parfois chromatiques.', 'Eggs that hatch as you play, sometimes shiny.'), icon: Egg },
   { route: 'album', name: 'Album', description: L('Tous les Pokémon que tu as trouvés.', 'Every Pokémon you’ve found.'), icon: LayoutGrid },
   { route: 'boutique', name: L('Boutique', 'Shop'), description: L('Œufs, bonus, ambiances, cosses, cadres et titres.', 'Eggs, boosts, moods, pods, frames and titles.'), icon: Store },
   { route: 'jardin', name: L('Jardin', 'Garden'), description: L('Fais pousser des baies, envoie des excursions, remplis tes quêtes.', 'Grow berries, send out trips, complete your quests.'), icon: Sprout },

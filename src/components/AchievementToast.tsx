@@ -21,7 +21,7 @@ export function AchievementToast() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-20 z-[120] flex justify-center px-3" aria-live="polite">
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {current && (
           <motion.div
             key={current.id}

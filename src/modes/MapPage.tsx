@@ -10,11 +10,12 @@ import { sfx } from '../lib/audio';
 import { foundSet } from '../lib/found';
 import { setGen } from '../lib/gen';
 import { L, PCT } from '../lib/i18n';
+import { isleFree, isleOpen, isles } from '../lib/wild';
 import { badges, FINAL, TRIAL_NEEDS } from '../lib/badges';
 
 export function MapPage({ go }: { go: (r: Route, extra?: string) => void }) {
   const found = useMemo(foundSet, []);
-  const [sel, setSel] = useState(1);
+  const [sel, setSel] = useState(() => GENS.find((g) => isleOpen(g) && !isleFree(g)) ?? 1);
   const won = useMemo(badges, []);
   const info = useMemo(
     () => Object.fromEntries(GENS.map((g) => {
@@ -31,7 +32,7 @@ export function MapPage({ go }: { go: (r: Route, extra?: string) => void }) {
   return (
     <section className="mx-auto max-w-6xl px-4 pb-48 pt-10">
       <PageHead title={L('Carte des régions', 'Region map')}>
-        <p>{L('Neuf régions, neuf générations. Touche une île pour voir ce qu’il te reste à y trouver.', 'Nine regions, nine generations. Tap an island to see what’s left to find there.')}</p>
+        <p>{L(`Neuf îles à libérer, un gardien sur chacune. Tu en as libéré ${isles()}.`, `Nine isles to clear, each with a guardian. You’ve cleared ${isles()}.`)}</p>
       </PageHead>
       <div className="grid gap-4 lg:grid-cols-[1.7fr_1fr]">
         <div className="hh-panel overflow-hidden p-2 pb-3.5">
@@ -48,7 +49,9 @@ export function MapPage({ go }: { go: (r: Route, extra?: string) => void }) {
                     <path d={i.land} transform="translate(0 14)" fill="#2f86b3" opacity=".55" />
                     <path d={i.land} fill="#f7ecc2" stroke="#f7ecc2" strokeWidth="14" strokeLinejoin="round" />
                     <path d={i.land} fill={i.color} />
-                    {i.deco}
+                    <g style={{ filter: isleOpen(g) ? undefined : 'grayscale(.7)' }}>{i.deco}</g>
+                    {isleFree(g) && <path d="M62-34v-40l28 10-28 12" fill="#ffc83d" stroke="#10302a" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />}
+                    {!isleOpen(g) && <path d="M52-42h28v20H52zM57-42v-7q0-9 9-9t9 9v7" fill="#fdfffb" stroke="#10302a" strokeWidth="4" strokeLinejoin="round" />}
                     <g transform={`translate(0 ${g === 8 ? 92 : 72})`}>
                       <rect x="-58" y="-19" width="116" height="38" rx="19" fill={on ? '#ffc83d' : '#fdfffb'} />
                       <text textAnchor="middle" y="8" fontSize="23" fontWeight="800" fill="#10302a" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
@@ -77,8 +80,11 @@ export function MapPage({ go }: { go: (r: Route, extra?: string) => void }) {
             ))}
           </div>
           <div className="flex flex-col gap-3">
+            <button className="hh-btn hh-btn-magic" onClick={() => (sfx.click(), go('ile', `/${sel}`))} data-testid="map-explore">
+              {isleOpen(sel) ? L('Explorer cette île', 'Explore this isle') : L(`Bats d’abord le gardien de ${REGION[sel - 1].name}`, `Beat the guardian of ${REGION[sel - 1].name} first`)}
+            </button>
             <button
-              className="hh-btn hh-btn-magic"
+              className="hh-btn"
               onClick={() => {
                 sfx.click();
                 setGen(sel);
@@ -97,6 +103,10 @@ export function MapPage({ go }: { go: (r: Route, extra?: string) => void }) {
             </button>
           </div>
         </div>
+      </div>
+      <div className="hh-panel mt-4 flex flex-col items-center gap-4 p-5 pb-7 text-center sm:flex-row sm:text-left" data-testid="league-card">
+        <div className="flex-1"><h2 className="hh-title text-2xl">{L('La Ligue des neuf îles', 'The League of the nine isles')}</h2><p className="mt-1 text-ink-2">{isles() === 9 ? L('Les neuf gardiens sont battus. Cinq adversaires t’attendent.', 'All nine guardians are beaten. Five opponents await.') : L(`Elle ouvre quand les neuf gardiens sont battus. Il en reste ${9 - isles()}.`, `It opens once all nine guardians are beaten. ${9 - isles()} to go.`)}</p></div>
+        <button className="hh-btn" onClick={() => (sfx.click(), go('ile', '/ligue'))}>{L('Voir la Ligue', 'See the League')}</button>
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-9">
         {GENS.map((g) => (

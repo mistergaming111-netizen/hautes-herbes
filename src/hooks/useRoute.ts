@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { EXTRA_PAGES, MODES, type Route } from '../data/modes';
 
-const ROUTES: Route[] = ['home', 'epreuve', ...MODES.map((m) => m.route), ...EXTRA_PAGES.map((p) => p.route)];
+const ROUTES: Route[] = ['home', 'epreuve', 'ile', ...MODES.map((m) => m.route), ...EXTRA_PAGES.map((p) => p.route)];
 
 export interface RouteState {
   route: Route;

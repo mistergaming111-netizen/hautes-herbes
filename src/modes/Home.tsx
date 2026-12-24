@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, GraduationCap, Play, Shuffle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { EggCard } from '../components/EggCard';
+import { Extras } from '../components/Extras';
 import { FarmBand } from '../components/FarmBand';
 import { WeeklyCard } from '../components/WeeklyCard';
 import { useSky, weatherChoice, weatherUntil, type Weather } from '../lib/sky';
@@ -23,7 +24,7 @@ type Go = (r: Route, extra?: string) => void;
 /** Couleur de chaque mode, empruntée aux types. */
 const TONE: Record<string, number> = {
   classique: 12, silhouette: 8, cri: 14, zoom: 11, pixel: 7, description: 5, statistiques: 9, objets: 10,
-  quiz: 16, chromatique: 18, mensonge: 4, pesee: 6, survie: 2, duel: 3, defi: 17, fusion: 14, melange: 15, types: 17, memory: 13, cueillette: 10,
+  quiz: 16, chromatique: 18, mensonge: 4, pesee: 6, survie: 2, duel: 3, defi: 17, fusion: 14, melange: 15, types: 17, memory: 13, cueillette: 10, course: 8,
 };
 
 /** Une touffe remue ; la toucher fait sortir le Pokémon qui s'y cachait. */
@@ -92,7 +93,7 @@ function Hero({ go, onTutorial }: { go: Go; onTutorial: () => void }) {
       <h1 className="hh-title text-[clamp(3.6rem,13vw,9.5rem)] !leading-[0.86] !tracking-[-0.045em]">{BRAND}</h1>
       <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <p className="max-w-lg text-lg text-ink-1 sm:text-xl">
-          {L('1 025 Pokémon se cachent ici. Retrouve-les à leur ombre, leur cri, leurs stats ou un simple détail : 20 jeux, un nouveau défi chaque jour.', '1,025 Pokémon are hiding here. Find them by shadow, cry, stats or a single detail: 20 games, with new challenges every day.')}
+          {L('1 025 Pokémon se cachent ici. Retrouve-les à leur ombre, leur cri, leurs stats ou un simple détail : 21 jeux, un nouveau défi chaque jour.', '1,025 Pokémon are hiding here. Find them by shadow, cry, stats or a single detail: 21 games, with new challenges every day.')}
         </p>
         <div className="flex flex-wrap gap-3">
           <button className="hh-btn hh-btn-magic !px-7 !py-4 !text-lg" onClick={() => (sfx.click(), go(next?.route ?? pick(MODES).route))} data-testid="hero-play">
@@ -156,6 +157,7 @@ export function Home({ go, onTutorial }: { go: Go; onTutorial: () => void }) {
     <div className="pb-48">
       <Hero go={go} onTutorial={onTutorial} />
       <div className="mx-auto max-w-6xl space-y-12 px-4 pt-14">
+        <Extras go={go} />
         {CATEGORIES.map((cat, i) => (
           <section key={cat.id}>
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">

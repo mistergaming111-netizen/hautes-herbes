@@ -1,6 +1,6 @@
 # Hautes Herbes
 
-20 jeux de devinettes sur les 1 025 Pokémon, en français et en anglais (*Tall Grass*), avec un nouveau défi chaque jour.
+21 jeux de devinettes sur les 1 025 Pokémon, en français et en anglais (*Tall Grass*), avec un nouveau défi chaque jour.
 
 > Projet de fan non officiel et gratuit, sans lien avec Nintendo, Creatures Inc., GAME FREAK ou The Pokémon Company.
 
@@ -38,8 +38,18 @@
 | --- | --- |
 | **Survie** | 60 secondes pour nommer un maximum de Pokémon. |
 | **Cueillette** | Attrape les baies qui tombent, évite les pierres. |
+| **Course au fantôme** | Douze questions éclair contre ton propre record. |
 | **Duel canapé** | Deux joueurs, un écran, chacun son tour. |
 | **Défi entre amis** | Choisis un Pokémon et envoie le lien. |
+
+## L'aventure
+
+- Un compagnon de départ qui gagne de l'expérience à chaque partie, monte de niveau et évolue
+- Neuf îles et 36 zones à ouvrir, avec des Pokémon sauvages propres à chacune
+- Des captures à viser quand l'anneau est le plus petit
+- Des combats au tour par tour contre 36 dresseurs, 9 gardiens et une Ligue de cinq adversaires
+- Un élevage : les œufs éclosent en jouant, et une série de victoires attire les chromatiques
+- Une fleur du jour gratuite et quatre fêtes de saison
 
 ## Le reste du site
 
@@ -48,7 +58,7 @@
 - Le jardin : baies à planter, excursions, trois quêtes par jour et cadeau quotidien
 - Neuf badges de région à gagner, puis une épreuve finale
 - Un Pokémon compagnon qui se promène dans l'herbe, une météo qui change et un ciel qui suit l'heure
-- Profil, 82 succès, œufs mystère, défi de la semaine, chromatiques à trouver
+- Profil, 105 succès, œufs mystère, défi de la semaine, chromatiques à trouver
 - Boutique : objets, 9 ambiances, cosses de capture, effets, cadres et titres, achetés avec les baies gagnées en jouant. Aucun paiement réel
 - Musiques originales, sons de nature et cris, chacun avec son volume
 - Sauvegarde dans un fichier et image de résultat à partager

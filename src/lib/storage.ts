@@ -143,7 +143,7 @@ export function recordResult(input: ResultInput) {
   checkAchievements(r, s);
   trackQuests(r);
   applyDouble(r.points);
-  window.dispatchEvent(new CustomEvent('hh:result', { detail: { won: r.won, mode: r.mode } }));
+  window.dispatchEvent(new CustomEvent('hh:result', { detail: { won: r.won, mode: r.mode, daily: r.daily, points: r.points, archive: !!r.flags?.includes('archive') } }));
 }
 
 /** Ensemble persistant de valeurs (Pokémon trouvés, jours joués). */
