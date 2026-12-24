@@ -17,7 +17,7 @@ export default {
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        sans: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
+        sans: ['"Open Sans"', '"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
       },
     },
   },

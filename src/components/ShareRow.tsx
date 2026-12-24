@@ -4,6 +4,7 @@ import { sfx } from '../lib/audio';
 import { L } from '../lib/i18n';
 import { copyText } from '../lib/share';
 import { CardModal } from './CardModal';
+import { Suite } from './Suite';
 
 /** Fin de partie : aperçu du texte à partager, bouton de copie et partie suivante. */
 export function ShareRow({ text, onNext, nextLabel }: { text: string; onNext?: () => void; nextLabel?: string }) {
@@ -31,6 +32,7 @@ export function ShareRow({ text, onNext, nextLabel }: { text: string; onNext?: (
           </button>
         )}
       </div>
+      {onNext && <Suite />}
       <CardModal text={text} open={card} onClose={() => setCard(false)} />
     </div>
   );

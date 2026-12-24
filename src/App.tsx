@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useCallback, useState, type ComponentType } from 'react';
+import { useCallback, useEffect, useState, type ComponentType } from 'react';
 import { AchievementToast } from './components/AchievementToast';
 import { EasterEggs } from './components/EasterEggs';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -9,7 +9,8 @@ import { SeasonDecor } from './components/Extras';
 import { LiveToast } from './components/LiveToast';
 import { StatsModal } from './components/StatsModal';
 import { Tutorial } from './components/Tutorial';
-import { modeByRoute, type ModeMeta, type Route } from './data/modes';
+import { EXTRA_PAGES, modeByRoute, type ModeMeta, type Route } from './data/modes';
+import { BRAND } from './lib/brand';
 import { useRoute, type RouteState } from './hooks/useRoute';
 import { L } from './lib/i18n';
 import { portalUrl } from './lib/portal';
@@ -90,6 +91,8 @@ export default function App() {
   const [rs, go] = useRoute();
   const [stats, setStats] = useState(false);
   const [tutorial, setTutorial] = useState(false);
+  const name = modeByRoute(rs.route)?.name ?? EXTRA_PAGES.find((p) => p.route === rs.route)?.name;
+  useEffect(() => void (document.title = name ? `${name}, ${BRAND}` : `${BRAND}${L(' : devine les 1 025 Pokémon', ': guess all 1,025 Pokémon')}`), [name]);
   const closeStats = useCallback(() => setStats(false), []);
   const closeTutorial = useCallback(() => setTutorial(false), []);
 

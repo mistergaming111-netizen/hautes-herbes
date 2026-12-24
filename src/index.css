@@ -102,6 +102,9 @@
 .hh-frame-shiny { background: conic-gradient(#ffd34d, #ff7aa8, #8f7bff, #45c8f0, #56d98a, #ffd34d); }
 
 /* ---------- Fêtes de saison ---------- */
+/* Sur grand écran, le décor reste sur les bords : rien ne passe sous les textes. */
+.hh-decor { opacity: .35; }
+@media (min-width: 1024px) { .hh-decor { opacity: 1; -webkit-mask-image: linear-gradient(90deg, #000 6%, transparent 20% 80%, #000 94%); mask-image: linear-gradient(90deg, #000 6%, transparent 20% 80%, #000 94%); } }
 .hh-decor span { position: absolute; display: block; opacity: .55; }
 .hh-fall { top: -30px; animation: hh-fall linear infinite; }
 .hh-rise { bottom: -30px; animation: hh-rise linear infinite; }

@@ -152,7 +152,7 @@ export function PokeSheet({ p: first }: { p: Pokemon }) {
 
 export function PokeCard({ p, onClick }: { p: Pokemon; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="group relative overflow-hidden rounded-[22px] p-3 text-left transition-transform hover:-translate-y-1" style={{ background: tint(p), contentVisibility: 'auto', containIntrinsicSize: '220px' }} data-testid="dex-card">
+    <button onClick={onClick} aria-label={p.name} className="group relative overflow-hidden rounded-[22px] p-3 text-left transition-transform hover:-translate-y-1" style={{ background: tint(p), contentVisibility: 'auto', containIntrinsicSize: '220px' }} data-testid="dex-card">
       <PokeImage id={p.id} variant="art" className="mx-auto aspect-square w-full" imgClassName="group-hover:scale-105 !transition-[transform,opacity]" />
       <span className="mt-2 block truncate font-display text-lg font-bold leading-tight">{p.name}</span>
       <span className="mt-1.5 flex items-center justify-between gap-1">

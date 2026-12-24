@@ -30,6 +30,11 @@ function whistle(freq: number, start: number, dur: number, gain = 0.045) {
 
 let lastRustle = 0;
 
+/** Petite vibration sur téléphone, coupée avec le son. */
+const buzz = (p: number | number[]) => {
+  if (!isMuted() && 'vibrate' in navigator && window.matchMedia('(pointer: coarse)').matches) navigator.vibrate(p);
+};
+
 export const sfx = {
   /** Caillou qui tombe dans une mare. */
   click() {
@@ -45,11 +50,13 @@ export const sfx = {
   },
   /** Deux coups sur une souche creuse. */
   wrong() {
+    buzz([30, 40, 30]);
     wood(174.61, 0, 0.11, 0.2);
     wood(138.59, 0.12, 0.12, 0.28);
   },
   /** Trois lames de bois qui montent, puis une goutte. */
   correct() {
+    buzz(18);
     wood(523.25, 0);
     wood(659.25, 0.08);
     wood(880, 0.16, 0.11, 0.6);
@@ -57,6 +64,7 @@ export const sfx = {
   },
   /** Petite ronde de victoire : marimba, sifflet et feuilles. */
   victory() {
+    buzz([20, 50, 20, 50, 60]);
     const lead: [number, number][] = [[523.25, 0], [659.25, 0.13], [783.99, 0.26], [880, 0.39], [783.99, 0.52], [1046.5, 0.65]];
     lead.forEach(([f, t]) => wood(f, t, 0.105, 0.5));
     [261.63, 392, 349.23, 392, 523.25].forEach((f, i) => wood(f, i * 0.16, 0.05, 0.4));
