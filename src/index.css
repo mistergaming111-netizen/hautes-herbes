@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Thème « Midi » par défaut ; les autres sont appliqués par lib/theme.ts */
+  :root {
+    --paper: 238 248 236; --paper-2: 226 242 226; --paper-3: 253 255 251; --paper-tint: 206 234 212;
+    --ink-1: 16 48 42; --ink-2: 52 84 73; --ink-3: 84 116 103; --ink-4: 172 200 184; --ink-5: 208 226 214;
+    --leaf: 22 125 76; --leaf-2: 16 98 60; --leaf-deep: 134 205 160; --leaf-light: 92 184 126;
+    --sun: 255 200 61; --ok: 21 128 61; --mid: 166 88 8; --ko: 190 38 62;
+    --sky-1: 156 214 236; --sky-2: 232 246 240; --hill-1: 200 231 206; --hill-2: 176 220 186;
+    --grass-1: 70 168 100; --grass-2: 34 122 72; --orb: 255 236 160;
+  }
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-paper font-sans text-ink-1 antialiased; min-height: 100vh; }
+  ::selection { background: rgb(var(--sun) / .6); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--ink-4)) transparent; }
+  :focus-visible { outline: 3px solid rgb(var(--leaf)); outline-offset: 2px; border-radius: 10px; }
+  :where([class~='border'], [class~='border-2']) { border-radius: 14px; }
+}
+
+@layer components {
+  .hh-title { @apply font-display font-extrabold text-ink-1; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+  /* Carte : une plaque claire posée sur la prairie, avec une tranche colorée en bas. */
+  .hh-panel {
+    @apply relative bg-paper-3;
+    border-radius: 24px;
+    box-shadow: inset 0 -5px 0 rgb(var(--ink-5)), 0 14px 30px -18px rgb(var(--grass-2) / .55);
+  }
+  .hh-btn {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 font-display text-base font-bold transition-[transform,box-shadow,background-color] duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    border-radius: 16px;
+    color: rgb(var(--ink-1));
+    background: rgb(var(--paper-tint));
+    box-shadow: 0 4px 0 rgb(var(--ink-4));
+  }
+  .hh-btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 5px 0 rgb(var(--ink-4)); }
+  .hh-btn:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(var(--ink-4)); }
+  .hh-btn-magic, .hh-btn-magic:not(:disabled):hover, .hh-btn-magic:not(:disabled):active { --e: 4px; color: #10302a; background: rgb(var(--sun)); box-shadow: 0 var(--e) 0 color-mix(in srgb, rgb(var(--sun)) 68%, #7a3b00); }
+  .hh-btn-magic:not(:disabled):hover { --e: 5px; }
+  .hh-btn-magic:not(:disabled):active { --e: 1px; }
+  .hh-btn-ghost { @apply inline-flex items-center gap-2 rounded-xl bg-paper-3 px-3 py-2 text-sm font-bold text-ink-2 transition-colors hover:bg-paper-tint hover:text-ink-1; box-shadow: inset 0 0 0 1.5px rgb(var(--ink-4)); }
+  .hh-input {
+    @apply w-full bg-paper-3 px-4 py-3.5 font-sans text-base text-ink-1 placeholder:text-ink-3 transition-shadow focus:outline-none;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 2px rgb(var(--ink-4)), inset 0 4px 0 rgb(var(--ink-5) / .7);
+  }
+  .hh-input:focus { box-shadow: inset 0 0 0 2.5px rgb(var(--leaf)), 0 0 0 5px rgb(var(--leaf) / .18); }
+  .hh-chip { @apply inline-flex items-center gap-1 rounded-full bg-paper-tint px-2.5 py-0.5 text-xs font-bold text-ink-1; }
+  .hh-frame { border-radius: 32%; background: rgb(var(--ink-4)); }
+}
+
+/* Curseur de volume : une tige d'herbe et une graine */
+.hh-range { appearance: none; height: 28px; background: transparent; cursor: pointer; }
+.hh-range::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: linear-gradient(90deg, rgb(var(--leaf)) var(--v), rgb(var(--paper-tint)) var(--v)); }
+.hh-range::-moz-range-track { height: 10px; border-radius: 99px; background: linear-gradient(90deg, rgb(var(--leaf)) var(--v), rgb(var(--paper-tint)) var(--v)); }
+.hh-range::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -8px; border-radius: 50%; background: rgb(var(--sun)); border: 4px solid rgb(var(--paper-3)); box-shadow: 0 0 0 2px rgb(var(--leaf)); }
+.hh-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: rgb(var(--sun)); border: 4px solid rgb(var(--paper-3)); box-shadow: 0 0 0 2px rgb(var(--leaf)); }
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .perspective { perspective: 900px; }
+  .shadow-gold { box-shadow: 0 8px 18px -10px rgb(var(--grass-2) / .6); }
+  .shadow-leaf { box-shadow: 0 0 0 3px rgb(var(--leaf) / .2); }
+  .pixelated { image-rendering: pixelated; }
+}
+
+@keyframes hh-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.hh-shimmer { background: linear-gradient(110deg, transparent 30%, rgb(var(--paper-3) / .7) 50%, transparent 70%); background-size: 200% 100%; animation: hh-shimmer 2.4s linear infinite; }
+@keyframes hh-pulse-ring { 0% { transform: scale(0.9); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+.hh-pulse-ring { animation: hh-pulse-ring 2.4s ease-out 3; }
+@keyframes hh-shake { 10%, 90% { transform: translateX(-1px); } 20%, 80% { transform: translateX(3px); } 30%, 50%, 70% { transform: translateX(-6px); } 40%, 60% { transform: translateX(6px); } }
+.hh-shake { animation: hh-shake .45s cubic-bezier(.36,.07,.19,.97) both; }
+/* Touffe d'herbe qui remue */
+@keyframes hh-rustle { 0%, 62%, 100% { transform: skewX(0); } 66%, 78% { transform: skewX(-7deg); } 72%, 84% { transform: skewX(7deg); } 90% { transform: skewX(-3deg); } }
+.hh-rustle { transform-origin: 50% 100%; animation: hh-rustle 2.6s ease-in-out infinite; }
+@keyframes hh-trot { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-7px) rotate(-4deg); } 75% { transform: translateY(-3px) rotate(3deg); } }
+.hh-trot { animation: hh-trot .42s linear; }
+@keyframes hh-trail { 0% { transform: translate(0, 0) scale(.3); opacity: 0; } 25% { opacity: 1; transform: translate(calc(var(--dx) * .3), -8px) scale(1); } 100% { transform: translate(var(--dx), -26px) scale(.7) rotate(60deg); opacity: 0; } }
+.hh-trail { opacity: 0; animation: hh-trail 1.2s ease-out; }
+@keyframes hh-cloud { from { transform: translateX(-30vw); } to { transform: translateX(120vw); } }
+.hh-cloud { animation: hh-cloud 140s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------- Cadres d'avatar (cosmétiques) ---------- */
+.hh-frame-berry { background: radial-gradient(circle at 25% 30%, #fff8 0 5%, transparent 6%), repeating-radial-gradient(circle at 50% 50%, #d6335c 0 6px, #8d1b46 6px 10px); }
+.hh-frame-ice { background: linear-gradient(135deg, #f4ffff, #9fdcf2 35%, #5aa7d6 60%, #e6fbff); }
+.hh-frame-honey { background: repeating-conic-gradient(from 30deg, #ffcf4a 0 60deg, #e39a12 60deg 120deg); }
+.hh-frame-petal { background: radial-gradient(circle at 20% 20%, #fff 0 8%, transparent 9%), radial-gradient(circle at 80% 75%, #fff 0 8%, transparent 9%), linear-gradient(160deg, #ffc3de, #e76fa8); }
+.hh-frame-cosmic { background: radial-gradient(circle at 18% 24%, #fff 0 3%, transparent 4%), radial-gradient(circle at 84% 16%, #ffe9a0 0 4%, transparent 5%), radial-gradient(circle at 90% 82%, #fff 0 3%, transparent 4%), linear-gradient(150deg, #1c1f5a, #6a2f9c 70%, #d0588f); }
+.hh-frame-gold { background: linear-gradient(135deg, #8a5a08, #ffe27a 30%, #c98a14 50%, #fff3b8 70%, #9a660c); }
+.hh-frame-leaf { background: #2f9e5b; }
+.hh-frame-water { background: linear-gradient(180deg, #7fd3f5, #1c6fc4); }
+.hh-frame-fire { background: linear-gradient(0deg, #ffd34d, #f0562b 60%, #b91d3a); }
+.hh-frame-electric { background: repeating-linear-gradient(115deg, #ffd52e 0 7px, #1f2a37 7px 11px); }
+.hh-frame-ghost { background: linear-gradient(160deg, #c9a7f2, #5b2f9a 60%, #241043); }
+.hh-frame-shiny { background: conic-gradient(#ffd34d, #ff7aa8, #8f7bff, #45c8f0, #56d98a, #ffd34d); }
