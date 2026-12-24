@@ -6,7 +6,10 @@ import { BRAND } from './lib/brand';
 import { getLang, L } from './lib/i18n';
 import { startLive } from './lib/live';
 import { applyTheme } from './lib/theme';
+import { healStale, warm } from './lib/page';
 
+healStale('hh:heal');
+warm();
 applyTheme();
 startLive();
 document.documentElement.lang = getLang();

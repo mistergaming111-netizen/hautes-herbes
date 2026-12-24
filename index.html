@@ -13,9 +13,24 @@
     <!-- Chiffres seuls : le zéro barré d’Atkinson se lisait comme un 8. -->
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&text=0123456789&display=swap" rel="stylesheet" />
     <title>Hautes Herbes, devine les 1 025 Pokémon</title>
+    <link rel="apple-touch-icon" href="./icone.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hautes Herbes, devine les 1 025 Pokémon" />
+    <meta property="og:description" content="Hautes Herbes : 21 jeux gratuits pour deviner les 1 025 Pokémon. Types, cris, silhouettes, chromatiques, quiz et duels, avec un nouveau défi chaque jour." />
+    <meta property="og:url" content="%VITE_SITE%" />
+    <meta property="og:image" content="%VITE_SITE%partage.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      html { background: #9cd6ec; }
+      .boot { display: grid; place-content: center; justify-items: center; gap: 1.4rem; min-height: 100vh; min-height: 100svh; margin: 0; color: #10302a; font: 800 clamp(2rem,8vw,3.2rem) 'Bricolage Grotesque',sans-serif; }
+      .boot i { width: 9rem; height: 5px; background: linear-gradient(#167d4c 0 0) 0 0 / 35% 100% no-repeat; animation: boot 1s ease-in-out infinite alternate; }
+      @keyframes boot { to { background-position: 100% 0; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot">Hautes Herbes<i></i></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

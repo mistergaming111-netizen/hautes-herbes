@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useCallback, useEffect, useState, type ComponentType } from 'react';
+import { Suspense, useCallback, useEffect, useState, type ComponentType } from 'react';
 import { AchievementToast } from './components/AchievementToast';
 import { EasterEggs } from './components/EasterEggs';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -15,35 +15,43 @@ import { useRoute, type RouteState } from './hooks/useRoute';
 import { L } from './lib/i18n';
 import { portalUrl } from './lib/portal';
 import { setPlayDate } from './lib/random';
-import { BerryPicking } from './modes/BerryPicking';
-import { FusionMode } from './modes/FusionMode';
-import { Garden } from './modes/Garden';
-import { MemoryMode } from './modes/MemoryMode';
-import { MixMode } from './modes/MixMode';
-import { Trial } from './modes/Trial';
-import { TypesMode } from './modes/TypesMode';
-import { GhostPage } from './modes/GhostPage';
-import { IslePage } from './modes/IslePage';
-import { NestPage } from './modes/NestPage';
-import { TeamPage } from './modes/TeamPage';
-import { Album } from './modes/Album';
-import { Archive } from './modes/Archive';
-import { ClassicMode } from './modes/ClassicMode';
-import { CryMode, EntryMode, StatsMode } from './modes/ClueModes';
-import { DuelMode } from './modes/DuelMode';
-import { FriendChallenge } from './modes/FriendChallenge';
 import { Home } from './modes/Home';
-import { ItemMode } from './modes/ItemMode';
-import { LiarMode } from './modes/LiarMode';
-import { MapPage } from './modes/MapPage';
-import { PixelMode, SilhouetteMode, ZoomMode } from './modes/PictureModes';
-import { Pokedex } from './modes/Pokedex';
-import { ProfilePage } from './modes/ProfilePage';
-import { QuizMode } from './modes/QuizMode';
-import { RushMode } from './modes/RushMode';
-import { ShinyMode } from './modes/ShinyMode';
-import { Shop } from './modes/Shop';
-import { SortMode } from './modes/SortMode';
+import { page } from './lib/page';
+
+const BerryPicking = page(() => import('./modes/BerryPicking'), 'BerryPicking');
+const FusionMode = page(() => import('./modes/FusionMode'), 'FusionMode');
+const Garden = page(() => import('./modes/Garden'), 'Garden');
+const MemoryMode = page(() => import('./modes/MemoryMode'), 'MemoryMode');
+const MixMode = page(() => import('./modes/MixMode'), 'MixMode');
+const Trial = page(() => import('./modes/Trial'), 'Trial');
+const TypesMode = page(() => import('./modes/TypesMode'), 'TypesMode');
+const GhostPage = page(() => import('./modes/GhostPage'), 'GhostPage');
+const IslePage = page(() => import('./modes/IslePage'), 'IslePage');
+const NestPage = page(() => import('./modes/NestPage'), 'NestPage');
+const TeamPage = page(() => import('./modes/TeamPage'), 'TeamPage');
+const Album = page(() => import('./modes/Album'), 'Album');
+const Archive = page(() => import('./modes/Archive'), 'Archive');
+const ClassicMode = page(() => import('./modes/ClassicMode'), 'ClassicMode');
+const loadClueModes = () => import('./modes/ClueModes');
+const CryMode = page(loadClueModes, 'CryMode');
+const EntryMode = page(loadClueModes, 'EntryMode');
+const StatsMode = page(loadClueModes, 'StatsMode');
+const DuelMode = page(() => import('./modes/DuelMode'), 'DuelMode');
+const FriendChallenge = page(() => import('./modes/FriendChallenge'), 'FriendChallenge');
+const ItemMode = page(() => import('./modes/ItemMode'), 'ItemMode');
+const LiarMode = page(() => import('./modes/LiarMode'), 'LiarMode');
+const MapPage = page(() => import('./modes/MapPage'), 'MapPage');
+const loadPictureModes = () => import('./modes/PictureModes');
+const PixelMode = page(loadPictureModes, 'PixelMode');
+const SilhouetteMode = page(loadPictureModes, 'SilhouetteMode');
+const ZoomMode = page(loadPictureModes, 'ZoomMode');
+const Pokedex = page(() => import('./modes/Pokedex'), 'Pokedex');
+const ProfilePage = page(() => import('./modes/ProfilePage'), 'ProfilePage');
+const QuizMode = page(() => import('./modes/QuizMode'), 'QuizMode');
+const RushMode = page(() => import('./modes/RushMode'), 'RushMode');
+const ShinyMode = page(() => import('./modes/ShinyMode'), 'ShinyMode');
+const Shop = page(() => import('./modes/Shop'), 'Shop');
+const SortMode = page(() => import('./modes/SortMode'), 'SortMode');
 
 const GAMES: Partial<Record<Route, ComponentType<{ meta: ModeMeta }>>> = {
   classique: ClassicMode, description: EntryMode, zoom: ZoomMode, statistiques: StatsMode, cri: CryMode, silhouette: SilhouetteMode, pixel: PixelMode,
@@ -104,7 +112,7 @@ export default function App() {
       {/* La clé force une page neuve à chaque adresse (archives, défis reçus…). */}
       <motion.main key={window.location.hash || '#/'} className="relative z-10 overflow-x-clip" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
         <ErrorBoundary>
-          <Page rs={rs} go={go} onTutorial={() => setTutorial(true)} />
+          <Suspense fallback={<div className="min-h-[80vh]" />}><Page rs={rs} go={go} onTutorial={() => setTutorial(true)} /></Suspense>
         </ErrorBoundary>
       </motion.main>
       <footer className="relative z-10 px-4 pb-8 text-center text-sm">
