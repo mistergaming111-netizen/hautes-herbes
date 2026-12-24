@@ -20,6 +20,13 @@ export function LiveToast() {
     const off = onAftermath((x) => { window.clearTimeout(t); t = window.setTimeout(() => { setA({ ...x, w: x.wild ? pending() : null }); if (x.wild) sfx.rustle(1); t = window.setTimeout(() => setA(null), x.wild ? 14000 : 6500); }, 1600); });
     return () => (off(), window.clearTimeout(t));
   }, []);
+  // Dès que le joueur reprend la main ailleurs, la bulle s'efface : elle ne doit jamais cacher une réponse.
+  useEffect(() => {
+    if (!a || a.w) return;
+    const off = (e: PointerEvent) => { if (!(e.target as Element).closest?.('[data-testid=live-toast]')) setA(null); };
+    const t = window.setTimeout(() => window.addEventListener('pointerdown', off), 300);
+    return () => (window.clearTimeout(t), window.removeEventListener('pointerdown', off));
+  }, [a]);
   const show = a && (a.xp > 0 || a.combo > 1);
   const up = a?.ups[0];
   return (
