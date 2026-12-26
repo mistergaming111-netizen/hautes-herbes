@@ -1,6 +1,6 @@
 import { getLang } from './i18n';
 
-/** Le quadruplé du jour, préparé par le portail : un défi dans chacun des quatre jeux. */
+/** Le triplé du jour, préparé par le portail : un défi dans chacun des trois jeux. */
 interface Leg { url: string; key: string; name: { fr: string; en: string }; game: { fr: string; en: string } }
 const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } };
 export function nextLeg(): { done: number; url: string; name: string; game: string } | null {
